@@ -1,0 +1,9 @@
+apiVersion: v2
+name: umbrella
+description: A wrapper chart. The real chart is a dependency, the values live next to it.
+type: application
+version: 0.1.0
+dependencies:
+  - name: podinfo
+    version: 7.1.0
+    repository: oci://ghcr.io/stefanprodan/charts

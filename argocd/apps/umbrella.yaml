@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: umbrella
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/LF3551/helm-kustomize-benchmark.git
+    targetRevision: main
+    path: argocd/umbrella
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-umbrella
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]

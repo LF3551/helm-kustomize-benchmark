@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: hook-demo-envs
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: staging
+  template:
+    metadata:
+      name: "hook-demo-{{ .env }}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/LF3551/helm-kustomize-benchmark.git
+        targetRevision: main
+        path: argocd/hook-chart
+        helm:
+          valueFiles:
+            - values.yaml
+            - "../values/{{ .env }}.yaml"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "demo-{{ .env }}"
+      syncPolicy:
+        syncOptions: [CreateNamespace=true]

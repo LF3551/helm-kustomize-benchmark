@@ -1,0 +1,3 @@
+# values for a dependency go under its name
+podinfo:
+  replicaCount: 2
