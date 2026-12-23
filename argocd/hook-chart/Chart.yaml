@@ -1,0 +1,5 @@
+apiVersion: v2
+name: hook-demo
+description: A chart with a pre-install,pre-upgrade migration Job
+type: application
+version: 0.1.0

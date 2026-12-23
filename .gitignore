@@ -1,0 +1,4 @@
+generated/
+results/
+*.log
+.DS_Store

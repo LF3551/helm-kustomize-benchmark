@@ -1,0 +1,12 @@
+name: service
+port: 8080
+image:
+  repository: registry.example.com/shop/service
+  tag: "1.0.0"
+replicas: 1
+logLevel: info
+resources:
+  cpu: 100m
+  memory: 128Mi
+autoscaling:
+  maxReplicas: 2

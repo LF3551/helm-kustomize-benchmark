@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "port", "image", "replicas"],
+  "properties": {
+    "name": { "type": "string" },
+    "port": { "type": "integer" },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "repository": { "type": "string" }, "tag": { "type": "string" } }
+    },
+    "replicas": { "type": "integer", "minimum": 1 },
+    "logLevel": { "enum": ["debug", "info", "warn", "error"] },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "cpu": { "type": "string" }, "memory": { "type": "string" } }
+    },
+    "autoscaling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "maxReplicas": { "type": "integer" } }
+    }
+  }
+}

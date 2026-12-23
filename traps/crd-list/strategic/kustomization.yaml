@@ -1,0 +1,17 @@
+resources:
+  - ../workloads.yaml
+patches:
+  - target: { name: checkout }
+    patch: |-
+      apiVersion: not-used
+      kind: not-used
+      metadata:
+        name: checkout
+      spec:
+        template:
+          spec:
+            containers:
+              - name: app
+                env:
+                  - name: FEATURE_FLAGS
+                    value: new-cart

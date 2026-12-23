@@ -1,0 +1,10 @@
+resources:
+  - ../workloads.yaml
+patches:
+  - target: { name: checkout }
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: FEATURE_FLAGS
+          value: new-cart

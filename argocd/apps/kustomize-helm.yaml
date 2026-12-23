@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kustomize-helm
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/LF3551/helm-kustomize-benchmark.git
+    targetRevision: main
+    path: argocd/kustomize-inflates-chart
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-kustomize-helm
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]

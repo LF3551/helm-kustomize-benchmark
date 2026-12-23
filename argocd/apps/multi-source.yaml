@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: multi-source
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/LF3551/helm-kustomize-benchmark.git
+      targetRevision: main
+      path: argocd/hook-chart
+      helm:
+        valueFiles:
+          - $values/argocd/values/prod.yaml
+    - repoURL: https://github.com/LF3551/helm-kustomize-benchmark.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-multi-source
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]
