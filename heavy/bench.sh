@@ -11,7 +11,7 @@ cd "$tmp"
 helm pull "$CHART@$DIGEST" --version "$VERSION" --untar -d charts >/dev/null 2>&1 ||
   helm pull "$CHART" --version "$VERSION" --untar -d charts >/dev/null
 
-# 1) plain helm template, CRDs included as Argo CD does by default
+# 1) plain helm template with CRDs
 helm template kps charts/kube-prometheus-stack -n monitoring --include-crds >rendered.yaml
 
 # 2) kustomize inflating the same chart
