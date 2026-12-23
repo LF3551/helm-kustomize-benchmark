@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helm-hooks-no-delete-policy
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/LF3551/helm-kustomize-benchmark.git
+    targetRevision: main
+    path: argocd/hook-chart
+    helm:
+      parameters:
+        - name: hookDeletePolicy
+          value: ""
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-helm-no-policy
+  syncPolicy:
+    syncOptions: [CreateNamespace=true]

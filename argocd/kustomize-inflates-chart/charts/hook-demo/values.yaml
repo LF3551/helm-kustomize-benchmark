@@ -1,1 +1,3 @@
 message: hello
+# set to "" to see what Argo CD does with a hook that has no delete policy
+hookDeletePolicy: before-hook-creation

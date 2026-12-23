@@ -15,7 +15,9 @@ metadata:
   name: {{ .Release.Name }}-migrate
   annotations:
     helm.sh/hook: pre-install,pre-upgrade
-    helm.sh/hook-delete-policy: before-hook-creation
+    {{- with .Values.hookDeletePolicy }}
+    helm.sh/hook-delete-policy: {{ . }}
+    {{- end }}
 spec:
   backoffLimit: 0
   template:
